@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { render } from '../build.js';
 
 // The expected content is written out here, not read from data/, so that a wrong
@@ -31,4 +33,21 @@ test('shows every menu item with its price', () => {
     ['Filter coffee', '€3.00'],
     ['Croissant', '€2.80'],
   ]);
+});
+
+test('has a title, description and link preview tags', () => {
+  const title = 'Corner Cup: opening hours, address and menu';
+  const summary = 'Opening hours, address and menu for Corner Cup, a made-up coffee shop. All of it is sample data.';
+  assert.ok(html.includes(`<title>${title}</title>`));
+  assert.ok(html.includes(`<meta name="description" content="${summary}">`));
+  assert.ok(html.includes(`<meta property="og:title" content="${title}">`));
+  assert.ok(html.includes(`<meta property="og:description" content="${summary}">`));
+  assert.ok(html.includes('<meta property="og:url" content="https://phamviet.github.io/corner-cup/">'));
+});
+
+test('builds the icon next to the page', () => {
+  // A relative link, so that it loads under /corner-cup/.
+  assert.ok(html.includes('<link rel="icon" href="icon.svg" type="image/svg+xml">'));
+  execFileSync(process.execPath, ['build.js'], { cwd: new URL('..', import.meta.url) });
+  assert.ok(existsSync(new URL('../dist/icon.svg', import.meta.url)));
 });
