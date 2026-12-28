@@ -12,8 +12,15 @@ export function render() {
   const week = data('hours');
   const hours = week.map((h) => `
         <tr><th scope="row">${esc(h.days)}</th><td>${esc(h.open)}-${esc(h.close)}</td></tr>`).join('');
-  const menu = data('menu').map((m) => `
+  const menu = data('menu').map(({ group, items }) => {
+    const id = `menu-${esc(group.toLowerCase())}`;
+    const rows = items.map((m) => `
         <tr><th scope="row">${esc(m.item)}</th><td>€${m.price.toFixed(2)}</td></tr>`).join('');
+    return `
+      <h3 id="${id}">${esc(group)}</h3>
+      <table aria-labelledby="${id}">${rows}
+      </table>`;
+  }).join('');
 
   const title = esc(`${shop.name}: opening hours, address and menu`);
   const summary = esc(`Opening hours, address and menu for ${shop.name}, a made-up coffee shop. All of it is sample data.`);
@@ -51,9 +58,7 @@ ${read('style.css')}  </style>
       <p>${esc(shop.address)}</p>
     </section>
     <section aria-labelledby="menu">
-      <h2 id="menu">Menu</h2>
-      <table aria-labelledby="menu">${menu}
-      </table>
+      <h2 id="menu">Menu</h2>${menu}
     </section>
   </main>
   <script>

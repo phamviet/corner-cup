@@ -26,13 +26,15 @@ test('shows the address', () => {
   assert.ok(html.includes('<p>12 Sample Street, Example Town</p>'));
 });
 
-test('shows every menu item with its price', () => {
-  assert.deepEqual(rows('menu'), [
+test('shows every menu item with its price, drinks and food apart', () => {
+  assert.ok(html.includes('<h3 id="menu-drinks">Drinks</h3>'));
+  assert.ok(html.includes('<h3 id="menu-food">Food</h3>'));
+  assert.deepEqual(rows('menu-drinks'), [
     ['Espresso', '€2.50'],
     ['Flat white', '€3.50'],
     ['Filter coffee', '€3.00'],
-    ['Croissant', '€2.80'],
   ]);
+  assert.deepEqual(rows('menu-food'), [['Croissant', '€2.80']]);
 });
 
 test('has a title, description and link preview tags', () => {
