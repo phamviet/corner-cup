@@ -2,5 +2,12 @@
   "name": "corner-cup",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.js", "test": "node --test" }
+  "scripts": {
+    "build": "node build.js",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.1"
+  }
 }
