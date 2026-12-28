@@ -12,9 +12,14 @@ The website of Corner Cup, a neighbourhood coffee shop.
 
 ## Run it locally
 
-You need Node.js 24. There is nothing to install.
+You need Node.js 24. To run the tests, first install the tools and the test browser:
 
-- `npm test` checks the page content.
+```
+npm ci
+npx playwright install chromium
+```
+
+- `npm test` checks the page content, and opens the page in a browser to check accessibility and that it fits a 360px screen, also with text at 200%.
 - `npm run build` writes the site to `dist/index.html`, which opens in any browser.
 
 The content is in `data/`. The test keeps its own copy of the expected content, so change `test/content.test.js` along with it.
