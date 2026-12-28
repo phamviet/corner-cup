@@ -1,0 +1,4 @@
+[
+  { "days": "Monday to Friday", "open": "7:00", "close": "18:00" },
+  { "days": "Saturday and Sunday", "open": "8:00", "close": "17:00" }
+]

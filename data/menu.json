@@ -1,0 +1,6 @@
+[
+  { "item": "Espresso", "price": 2.5 },
+  { "item": "Flat white", "price": 3.5 },
+  { "item": "Filter coffee", "price": 3 },
+  { "item": "Croissant", "price": 2.8 }
+]
