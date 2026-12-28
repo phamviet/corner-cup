@@ -1,4 +1,4 @@
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { isOpen } from './status.js';
 
@@ -15,13 +15,22 @@ export function render() {
   const menu = data('menu').map((m) => `
         <tr><th scope="row">${esc(m.item)}</th><td>€${m.price.toFixed(2)}</td></tr>`).join('');
 
-  // The CSS is inlined so the page has no file links that could break under /corner-cup/.
+  const title = esc(`${shop.name}: opening hours, address and menu`);
+  const summary = esc(`Opening hours, address and menu for ${shop.name}, a made-up coffee shop. All of it is sample data.`);
+
+  // The CSS is inlined so it needs no file link that could break under /corner-cup/.
   return `<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>${esc(shop.name)}</title>
+  <title>${title}</title>
+  <meta name="description" content="${summary}">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://phamviet.github.io/corner-cup/">
+  <meta property="og:title" content="${title}">
+  <meta property="og:description" content="${summary}">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
   <style>
 ${read('style.css')}  </style>
 </head>
@@ -69,4 +78,5 @@ ${read('style.css')}  </style>
 if (import.meta.url === pathToFileURL(process.argv[1]).href) {
   mkdirSync(new URL('dist/', import.meta.url), { recursive: true });
   writeFileSync(new URL('dist/index.html', import.meta.url), render());
+  copyFileSync(new URL('icon.svg', import.meta.url), new URL('dist/icon.svg', import.meta.url));
 }
