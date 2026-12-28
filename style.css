@@ -2,6 +2,7 @@ body { margin: 0 auto; max-width: 32rem; padding: 1rem; font: 1rem/1.5 system-ui
 h1, h2 { line-height: 1.2; }
 h2 { margin-top: 2rem; border-bottom: 2px solid #8a4b25; }
 .notice { padding: 0.5rem 0.75rem; background: #ffe9a8; border-radius: 0.25rem; }
+#status { font-size: 1.25rem; font-weight: bold; }
 table { width: 100%; border-collapse: collapse; }
 th, td { padding: 0.35rem 0; border-bottom: 1px solid #eadbcd; }
 th { font-weight: normal; text-align: left; }

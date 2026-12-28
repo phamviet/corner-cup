@@ -1,5 +1,6 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+import { isOpen } from './status.js';
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => escapes[c]);
@@ -8,7 +9,8 @@ const data = (name) => JSON.parse(read(`data/${name}.json`));
 
 export function render() {
   const shop = data('shop');
-  const hours = data('hours').map((h) => `
+  const week = data('hours');
+  const hours = week.map((h) => `
         <tr><th scope="row">${esc(h.days)}</th><td>${esc(h.open)}-${esc(h.close)}</td></tr>`).join('');
   const menu = data('menu').map((m) => `
         <tr><th scope="row">${esc(m.item)}</th><td>€${m.price.toFixed(2)}</td></tr>`).join('');
@@ -27,6 +29,7 @@ ${read('style.css')}  </style>
   <header>
     <h1>${esc(shop.name)}</h1>
     <p class="notice">This shop is made up. The hours, address, menu and prices are <strong>sample data</strong>.</p>
+    <p id="status" hidden></p>
   </header>
   <main>
     <section aria-labelledby="hours">
@@ -44,6 +47,20 @@ ${read('style.css')}  </style>
       </table>
     </section>
   </main>
+  <script>
+    (() => {
+      ${isOpen}
+      const hours = ${JSON.stringify(week).replace(/</g, '\\u003c')};
+      const line = document.getElementById('status');
+      const update = () => {
+        const text = isOpen(hours, new Date()) ? 'Open now' : 'Closed now';
+        if (line.textContent !== text) line.textContent = text;
+        line.hidden = false;
+      };
+      update();
+      setInterval(update, 1000);
+    })();
+  </script>
 </body>
 </html>
 `;
