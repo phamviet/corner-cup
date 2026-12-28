@@ -18,3 +18,5 @@ You need Node.js 24. There is nothing to install.
 - `npm run build` writes the site to `dist/index.html`, which opens in any browser.
 
 The content is in `data/`. The test keeps its own copy of the expected content, so change `test/content.test.js` along with it.
+
+In `data/hours.json`, `days` is the label on the page and `weekdays` is what the "Open now" line uses, so change them together. The times are Europe/Paris time.

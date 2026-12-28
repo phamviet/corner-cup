@@ -1,4 +1,4 @@
 [
-  { "days": "Monday to Friday", "open": "7:00", "close": "18:00" },
-  { "days": "Saturday and Sunday", "open": "8:00", "close": "17:00" }
+  { "days": "Monday to Friday", "weekdays": ["Mon", "Tue", "Wed", "Thu", "Fri"], "open": "7:00", "close": "18:00" },
+  { "days": "Saturday and Sunday", "weekdays": ["Sat", "Sun"], "open": "8:00", "close": "17:00" }
 ]
