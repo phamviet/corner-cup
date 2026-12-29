@@ -41,3 +41,12 @@ test('fits 360px with text at 200% on a public holiday', async () => {
   assert.equal(await page.textContent('#status'), 'Closed today (public holiday). Opens again Saturday at 8:00.');
   assert.equal(await width(), 360);
 });
+
+test('fits 360px with text at 200% with the longest next opening', async () => {
+  // The evening before 14 July, a Wednesday holiday.
+  await page.clock.setFixedTime('2027-07-13T18:00:00+02:00');
+  await page.setContent(render());
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  assert.equal(await page.textContent('#status'), 'Closed now. Opens Thursday at 7:00.');
+  assert.equal(await width(), 360);
+});

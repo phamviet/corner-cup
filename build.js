@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { isOpen, statusLine } from './status.js';
+import { statusLine } from './status.js';
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => escapes[c]);
@@ -65,7 +65,6 @@ ${read('style.css')}  </style>
   </main>
   <script>
     (() => {
-      ${isOpen}
       ${statusLine}
       const hours = ${json(week)};
       const holidays = ${json(holidays)};
