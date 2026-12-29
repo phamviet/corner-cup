@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
-import { render } from '../build.js';
+import { render, renderNotFound } from '../build.js';
 
 // The expected content is written out here, not read from data/, so that a wrong
 // value in a data file fails. Update both when the owner changes the content.
@@ -54,9 +54,18 @@ test('has a title, description and link preview tags', () => {
   assert.ok(html.includes('<meta property="og:url" content="https://phamviet.github.io/corner-cup/">'));
 });
 
-test('builds the icon next to the page', () => {
+test('the not-found page links home from any depth', () => {
+  const page = renderNotFound();
+  const address = 'https://phamviet.github.io/corner-cup/no/such/page';
+  const links = [...page.matchAll(/ href="(.*?)"/g)].map(([, href]) => new URL(href, address).pathname);
+  assert.deepEqual(links, ['/corner-cup/icon.svg', '/corner-cup/']);
+  assert.ok(page.includes('This shop is made up.'));
+});
+
+test('builds the icon and the not-found page next to the page', () => {
   // A relative link, so that it loads under /corner-cup/.
   assert.ok(html.includes('<link rel="icon" href="icon.svg" type="image/svg+xml">'));
   execFileSync(process.execPath, ['build.js'], { cwd: new URL('..', import.meta.url) });
   assert.ok(existsSync(new URL('../dist/icon.svg', import.meta.url)));
+  assert.equal(readFileSync(new URL('../dist/404.html', import.meta.url), 'utf8'), renderNotFound());
 });
