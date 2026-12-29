@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { render } from '../build.js';
 
 // The expected content is written out here, not read from data/, so that a wrong
@@ -19,6 +19,13 @@ test('shows the opening hours', () => {
   assert.deepEqual(rows('hours'), [
     ['Monday to Friday', '7:00-18:00'],
     ['Saturday and Sunday', '8:00-17:00'],
+  ]);
+});
+
+test('lists the public holidays of 2027', () => {
+  const holidays = JSON.parse(readFileSync(new URL('../data/holidays.json', import.meta.url), 'utf8'));
+  assert.deepEqual(holidays.map((h) => h.date.replace('2027-', '')), [
+    '01-01', '03-29', '05-01', '05-06', '05-08', '05-17', '07-14', '08-15', '11-01', '11-11', '12-25',
   ]);
 });
 

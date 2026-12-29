@@ -33,3 +33,11 @@ test('does not scroll sideways at 360px with text at 200%', async () => {
   await page.addStyleTag({ content: 'html { font-size: 200%; }' });
   assert.equal(await width(), 360);
 });
+
+test('fits 360px with text at 200% on a public holiday', async () => {
+  await page.clock.setFixedTime('2027-01-01T12:00:00+01:00');
+  await page.setContent(render());
+  await page.addStyleTag({ content: 'html { font-size: 200%; }' });
+  assert.equal(await page.textContent('#status'), 'Closed today (public holiday). Opens again Saturday at 8:00.');
+  assert.equal(await width(), 360);
+});
