@@ -26,4 +26,4 @@ The content is in `data/`. The test keeps its own copy of the expected content, 
 
 In `data/hours.json`, `days` is the label on the page and `weekdays` is what the "Open now" line uses, so change them together. The times are Europe/Paris time.
 
-On the dates in `data/holidays.json` (French public holidays) the line says the shop is closed. The list covers 2027 only: add the dates for 2028 before 1 January 2028.
+On the dates in `data/holidays.json` (French public holidays) the line says the shop is closed. The list covers 2027 only. From 1 January 2028 (Paris time) the page shows no status line, only the weekly hours, until the dates for 2028 are added. To add a year, put all its holidays in `data/holidays.json`, then update the expected dates in `test/content.test.js` and the cases for the end of the list in `test/status.test.js`. The page counts every year up to the latest one in the file as covered, so never add only part of a year.

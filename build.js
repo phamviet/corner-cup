@@ -71,8 +71,8 @@ ${read('style.css')}  </style>
       const line = document.getElementById('status');
       const update = () => {
         const text = statusLine(hours, holidays, new Date());
-        if (line.textContent !== text) line.textContent = text;
-        line.hidden = false;
+        if (text && line.textContent !== text) line.textContent = text;
+        line.hidden = !text;
       };
       update();
       setInterval(update, 1000);

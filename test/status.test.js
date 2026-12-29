@@ -13,8 +13,7 @@ function line(moment) {
     Date: class extends Date { constructor(...args) { super(...(args.length ? args : [moment])); } },
     setInterval: () => {},
   });
-  assert.equal(element.hidden, false);
-  return element.textContent;
+  return element.hidden ? null : element.textContent;
 }
 
 const holiday = (opens) => `Closed today (public holiday). Opens again ${opens}.`;
@@ -50,6 +49,12 @@ const cases = [
   ['summer holiday at midnight', '2027-07-14T00:00:00+02:00', holiday('Thursday at 7:00')],
   ['summer holiday at its last minute', '2027-07-14T23:59:00+02:00', holiday('Thursday at 7:00')],
   ['Christmas', '2027-12-25T12:00:00+01:00', holiday('Sunday at 8:00')],
+  ['last day of the list, before opening', '2027-12-31T06:59:00+01:00', opens('today at 7:00')],
+  ['last day of the list, open', '2027-12-31T12:00:00+01:00', closes('18:00')],
+  ['last day of the list, after closing', '2027-12-31T18:00:00+01:00', 'Closed now.'],
+  ['last minute of the list', '2027-12-31T23:59:00+01:00', 'Closed now.'],
+  ['first minute after the list', '2028-01-01T00:00:00+01:00', null],
+  ['a later year', '2029-06-04T12:00:00+02:00', null],
 ];
 
 for (const zone of ['Europe/Paris', 'Asia/Saigon', 'America/Los_Angeles']) {
@@ -70,6 +75,27 @@ test('skips a further holiday when saying when the shop opens again', () => {
   const holidays = [{ date: '2027-12-31' }, { date: '2028-01-01' }];
   // Saturday is a holiday too and the shop has no Sunday hours here.
   assert.equal(statusLine(hours, holidays, new Date('2027-12-31T12:00:00+01:00')), holiday('Monday at 9:00'));
+});
+
+test('hides a line already on the page when the list runs out', () => {
+  let moment = '2027-12-31T23:59:59+01:00';
+  let tick;
+  const element = { textContent: '', hidden: true };
+  runInNewContext(script, {
+    document: { getElementById: () => element },
+    Date: class extends Date { constructor(...args) { super(...(args.length ? args : [moment])); } },
+    setInterval: (update) => { tick = update; },
+  });
+  assert.equal(element.hidden, false);
+  moment = '2028-01-01T00:00:00+01:00';
+  tick();
+  assert.equal(element.hidden, true);
+});
+
+test('leaves out a next opening in a year the list does not cover', () => {
+  const hours = [{ weekdays: ['Sat'], open: '9:00', close: '17:00' }];
+  const holidays = [{ date: '2027-12-31' }];
+  assert.equal(statusLine(hours, holidays, new Date('2027-12-31T12:00:00+01:00')), 'Closed today (public holiday).');
 });
 
 test('keeps the line hidden without JavaScript', () => {
