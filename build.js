@@ -1,6 +1,6 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
-import { isOpen } from './status.js';
+import { isOpen, statusLine } from './status.js';
 
 const escapes = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
 const esc = (text) => String(text).replace(/[&<>"]/g, (c) => escapes[c]);
@@ -10,6 +10,8 @@ const data = (name) => JSON.parse(read(`data/${name}.json`));
 export function render() {
   const shop = data('shop');
   const week = data('hours');
+  const holidays = data('holidays');
+  const json = (value) => JSON.stringify(value).replace(/</g, '\\u003c');
   const hours = week.map((h) => `
         <tr><th scope="row">${esc(h.days)}</th><td>${esc(h.open)}-${esc(h.close)}</td></tr>`).join('');
   const menu = data('menu').map(({ group, items }) => {
@@ -64,10 +66,12 @@ ${read('style.css')}  </style>
   <script>
     (() => {
       ${isOpen}
-      const hours = ${JSON.stringify(week).replace(/</g, '\\u003c')};
+      ${statusLine}
+      const hours = ${json(week)};
+      const holidays = ${json(holidays)};
       const line = document.getElementById('status');
       const update = () => {
-        const text = isOpen(hours, new Date()) ? 'Open now' : 'Closed now';
+        const text = statusLine(hours, holidays, new Date());
         if (line.textContent !== text) line.textContent = text;
         line.hidden = false;
       };

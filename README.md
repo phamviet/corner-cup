@@ -25,3 +25,5 @@ npx playwright install chromium
 The content is in `data/`. The test keeps its own copy of the expected content, so change `test/content.test.js` along with it.
 
 In `data/hours.json`, `days` is the label on the page and `weekdays` is what the "Open now" line uses, so change them together. The times are Europe/Paris time.
+
+On the dates in `data/holidays.json` (French public holidays) the line says the shop is closed. The list covers 2027 only: add the dates for 2028 before 1 January 2028.
