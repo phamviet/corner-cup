@@ -20,7 +20,7 @@ npx playwright install chromium
 ```
 
 - `npm test` checks the page content, and opens the page in a browser to check accessibility and that it fits a 360px screen, also with text at 200%.
-- `npm run build` writes the site to `dist/index.html`, which opens in any browser.
+- `npm run build` writes the site to `dist/`: the page is `index.html`, which opens in any browser, and `404.html` is what GitHub Pages shows for an address with no page.
 
 The content is in `data/`. The test keeps its own copy of the expected content, so change `test/content.test.js` along with it.
 
