@@ -22,6 +22,10 @@ test('shows the opening hours', () => {
   ]);
 });
 
+test('says by the hours, without JavaScript, that public holidays are closed', () => {
+  assert.match(html, /<table aria-labelledby="hours">(?:(?!<\/table>)[^])*<\/table>\s*<p>Closed on public holidays\.<\/p>/);
+});
+
 test('lists the public holidays of 2027', () => {
   const holidays = JSON.parse(readFileSync(new URL('../data/holidays.json', import.meta.url), 'utf8'));
   assert.deepEqual(holidays.map((h) => h.date.replace('2027-', '')), [
