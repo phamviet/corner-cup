@@ -55,6 +55,7 @@ ${read('style.css')}  </style>
       <h2 id="hours">Opening hours</h2>
       <table aria-labelledby="hours">${hours}
       </table>
+      <p>Closed on public holidays.</p>
     </section>
     <section aria-labelledby="address">
       <h2 id="address">Address</h2>
